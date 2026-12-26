@@ -1,0 +1,32 @@
+{
+  "schema": "poa.process/v1",
+  "process_ref": "poa://semcod.pactfix/process/analyze-verify/v1",
+  "title": "Verify semcod/pactfix analyzer tests and static checks",
+  "owner": "service:semcod-pactfix",
+  "input_schema_ref": "schema://semcod.pactfix/analyze-verify/input/v1",
+  "output_schema_ref": "schema://semcod.pactfix/analyze-verify/output/v1",
+  "policy_refs": [
+    "policy://semcod.pactfix/governance/read-only-check/v1"
+  ],
+  "steps": [
+    {
+      "id": "verify-pactfix",
+      "capability_ref": "capability://semcod.pactfix/analyzer/check/v1",
+      "kind": "query",
+      "effects": [
+        "read_data"
+      ],
+      "depends_on": [],
+      "requires_approval": false,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "idempotency": "read_only",
+      "verification": [
+        {
+          "capability_ref": "capability://semcod.pactfix/analyzer/verify-output/v1",
+          "expectation_schema_ref": "schema://semcod.pactfix/analyzer/pass/v1"
+        }
+      ]
+    }
+  ]
+}
